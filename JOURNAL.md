@@ -1056,3 +1056,16 @@ The figure also shows the holdout error, 4.6 %.
 
 The statements that synthetic images are not redistributed now name this figure as the one exception:
 README, SUBMISSION.md, data/sample/README.md and the rule in CLAUDE.md.
+
+## 2026-12-23 · README opening, tests on GitHub, P-5 closed
+
+**Request (developer):** make the repository readable at a glance for someone who opens it for the first time; no commit.
+
+**Changes:**
+- README.md opens with a plain description, the 316L figure (moved up from the Results section) and who did what.
+  The roles are taken from the requests recorded in this journal, with one correction by the developer:
+  the project was planned by the developer and the scientist together; Claude only proposed parameters inside the loop.
+- `.github/workflows/tests.yml` runs the tests on every push to `main` and on pull requests, without an API key or the dataset.
+- P-5 in TASKS.md is closed: the submission was filed as [issue #5](https://github.com/xemantic/claude-impact-lab-2026/issues/5) on 2026-11-07 at 16:48.
+
+No result, method or parameter changed.

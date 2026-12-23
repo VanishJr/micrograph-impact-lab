@@ -17,7 +17,7 @@ Status vocabulary: `TODO` · `IN PROGRESS` · `BLOCKED` · `DONE` · `KILLED` (a
 | T-2 | 316L evaluation | with `eval.dataset: 316L`, the loop tunes on the 40 dev images; README reports `max_rel_error` on dev vs the baseline in `results/baseline/316L/` | DONE for today: iterations 6–8, 11–12; best 0.126 (iteration 11) vs baseline 12.9; target 0.10 not met |
 | T-3 | Final holdout run | after tuning, `uv run python run.py --final` once per dataset; `results/final.json` holds dev vs holdout and the gap, reported in README | DONE: 316L 0.174 (dev 0.126), synthetic 0.046 (dev 0.061) |
 | P-4 | Publish the repository | a public GitHub repository named `micrograph-impact-lab`, with both licence files at the root; no synthetic image in it | DONE: https://github.com/VanishJr/micrograph-impact-lab (2026-11-07) |
-| P-5 | Write up and submit | README.md reports the results, failures and limits; the submission issue is filed before 17:00 | IN PROGRESS: README reports results, failures and limits; the issue is filed from SUBMISSION.md before 17:00 |
+| P-5 | Write up and submit | README.md reports the results, failures and limits; the submission issue is filed before 17:00 | DONE: README reports results, failures and limits; filed as [issue #5](https://github.com/xemantic/claude-impact-lab-2026/issues/5) on 2026-11-07 at 16:48 |
 
 ## Open questions for the scientist
 

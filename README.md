@@ -1,10 +1,17 @@
 # micrograph-impact-lab
 
-A research loop that tunes a classical grain segmentation pipeline on optical micrographs of metals,
-built at the [Claude Impact Lab Berlin 2026](https://github.com/xemantic/claude-impact-lab-2026)
+[![tests](https://github.com/VanishJr/micrograph-impact-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/VanishJr/micrograph-impact-lab/actions/workflows/tests.yml)
+
+A program that counts and measures the grains in microscope images of metals,
+and an agent loop that tunes it: Claude proposes the next parameters and reviews the results, code does all the measuring.
+Built in one day at the [Claude Impact Lab Berlin 2026](https://github.com/xemantic/claude-impact-lab-2026)
 (Claude Community × Foresight Institute).
 
-Team: Ivan Logutov (engineer) and Cesare Garberino (scientist, materials).
+![The same 316L dev image (U_03_03) at three stages: baseline, iteration 7, iteration 11](docs/before_after_316L.png)
+
+*Red: grain boundaries found by the program, on one dev image (U_03_03); 16 true grains.
+The baseline finds 156, iteration 7 finds 20, iteration 11 finds 19.
+Image: Warren et al. 2024, Zenodo 10.5281/zenodo.22039777, CC BY 4.0.*
 
 **In one paragraph.**
 Errors are relative: the larger of the median grain-count error and the median grain-size error over a set of images.
@@ -18,6 +25,14 @@ Two of six grain morphologies stay above 10 %.
 
 No controlled noise sweep was done.
 Scratches and pores were found only in part on the testbed, and on real images the scratch filter as built made things worse.
+
+**Who did what.**
+Ivan and Cesare planned the project together.
+- **Ivan Logutov**, engineer:
+  - set the requirements: a fixed dev/holdout split, one evaluator as the only reader of ground truth with a test that enforces it, methods written test-first, and a holdout exam that runs once;
+  - asked for the last two 316L experiments, which the automatic planner step had not proposed (iteration 11, suggested by the reviewer step, became the best result), and decided when to stop tuning.
+- **Cesare Garberino**, materials scientist: brought the problem, made scratch and pore detection a main goal, and checked the materials science wording.
+- **Claude**, as a tool: wrote the code and tests in Claude Code to those requirements; inside the loop, proposed the parameters of iterations 1–10 and reviewed the results.
 
 ## Question
 
@@ -160,11 +175,7 @@ Each iteration's reviewer verdict is in its `verify.json`; the reasoning behind 
 
 ### 316L stainless steel (real images; 40 dev, 165 holdout)
 
-![The same 316L dev image (U_03_03) at three stages: baseline, iteration 7, iteration 11](docs/before_after_316L.png)
-
-*Red: grain boundaries found by the program, on one dev image (U_03_03); 16 true grains.
-The baseline finds 156, iteration 7 finds 20, iteration 11 finds 19.
-Image: Warren et al. 2024, Zenodo 10.5281/zenodo.22039777, CC BY 4.0.*
+The figure at the top of this page shows one dev image at the baseline, iteration 7 and iteration 11.
 
 | Run | What changed | Chosen by | max_rel_error | Count error (bias) | Size error (bias) |
 |---|---|---|---|---|---|
